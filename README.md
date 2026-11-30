@@ -272,4 +272,4 @@ O workflow [ci.yml](.github/workflows/ci.yml) executa automaticamente três jobs
 | **#7** | `[Frontend] Interface Web no navegador em React + TypeScript + Vite` | SPA `EcoMonitor IA` (`Dashboard Analítico`, `Classificador IA`, `Feed & Curadoria`). | PR #17 |
 | **#8** | `[ChatBot] Assistente conversacional ambiental integrado ao frontend e backend` | Motor `src/chatbot/` (NLU PT-BR + RAG/LLM opcional), `POST /api/chat` e `ChatView`. | PR #18 |
 | **#9** | `[Qualidade] Suíte de testes automatizados (pytest + Vitest) e CI no GitHub Actions` | Configuração Ruff/ESLint, testes de extrator e componentes React, CI offline no GitHub Actions e compatibilidade Pydantic v2 / sklearn 1.8. | PR #19 |
-| **#10** | `[Deploy & Docs] Dockerização (backend + frontend) e documentação completa` | `Dockerfile` backend/frontend, Nginx reverse proxy, `docker-compose.yml` com volumes persistentes e este `README.md`. | Branch `feat/issue-10-docker-docs` |
+| **#10** | `[Deploy & Docs] Dockerização (backend + frontend) e documentação completa` | `Dockerfile` backend/frontend, Nginx reverse proxy, `docker-compose.yml` com volumes persistentes e este `README.md`. | PR #20 |
