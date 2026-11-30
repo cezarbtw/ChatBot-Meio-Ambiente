@@ -1,9 +1,9 @@
 """Repositório para persistência, deduplicação, curadoria e consultas analíticas."""
 
+import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import json
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from sqlalchemy import Engine, func, or_, select

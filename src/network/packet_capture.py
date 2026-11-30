@@ -1,10 +1,10 @@
 """Modo opcional de captura/análise de pacotes em interface local (tshark ou scapy)."""
 
-from collections import Counter
-from dataclasses import asdict, dataclass, field
 import importlib.util
 import shutil
 import subprocess
+from collections import Counter
+from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, Iterable, Optional
 
 _PROTOCOL_ALIASES = {
@@ -64,7 +64,7 @@ def capture_network_traffic(
     duration_seconds: int = 5,
     packet_count: int = 100,
 ) -> PacketCaptureSummary:
-    """Executa captura opcional se tshark ou scapy estiver instalado; falha graciosamente caso contrário."""
+    """Executa captura se tshark/scapy estiver disponível; falha graciosamente sem backend."""
     backend = detect_capture_backend()
     if backend is None:
         return PacketCaptureSummary(

@@ -17,7 +17,9 @@ class KeywordMatchOut(BaseModel):
 class ClassifyRequest(BaseModel):
     title: Optional[str] = Field(default=None, description="Título da notícia ou publicação.")
     text: Optional[str] = Field(default=None, description="Corpo ou resumo do texto.")
-    url: Optional[str] = Field(default=None, description="URL para extração automática de conteúdo.")
+    url: Optional[str] = Field(
+        default=None, description="URL para extração automática de conteúdo."
+    )
     save_to_db: bool = Field(
         default=False,
         description="Se verdadeiro, armazena o item classificado no banco SQLite.",
@@ -156,7 +158,10 @@ class ChatRequest(BaseModel):
     history: List[ChatMessageIn] = Field(default_factory=list)
     use_llm: Optional[bool] = Field(
         default=None,
-        description="Quando None, usa LLM/RAG automaticamente se CHATBOT_LLM_API_KEY estiver configurada.",
+        description=(
+            "Quando None, usa LLM/RAG automaticamente "
+            "se CHATBOT_LLM_API_KEY estiver configurada."
+        ),
     )
 
     @validator("message")

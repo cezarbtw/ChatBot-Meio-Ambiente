@@ -1,8 +1,8 @@
 """Benchmark unificado de modelos (TF-IDF clássicos, embeddings Transformer e fine-tuning)."""
 
+import json
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
-import json
 from pathlib import Path
 from time import perf_counter
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import torch
 from sklearn import tree
 from sklearn.discriminant_analysis import (
     LinearDiscriminantAnalysis,
@@ -26,7 +27,6 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, LabelEncoder
 from sklearn.svm import SVC
-import torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -89,9 +89,24 @@ def _prepare_corpus(df: pd.DataFrame) -> Tuple[List[str], LabelEncoder, np.ndarr
 
 def _build_tfidf_candidates(random_state: int) -> List[Tuple[str, Any, bool]]:
     return [
-        ("MLP", MLPClassifier(hidden_layer_sizes=(10, 10, 10), max_iter=1500, early_stopping=False, random_state=random_state), False),
+        (
+            "MLP",
+            MLPClassifier(
+                hidden_layer_sizes=(10, 10, 10),
+                max_iter=1500,
+                early_stopping=False,
+                random_state=random_state,
+            ),
+            False,
+        ),
         ("DecisionTree", tree.DecisionTreeClassifier(random_state=random_state), False),
-        ("RandomForest", RandomForestClassifier(max_depth=5, n_estimators=10, max_features=1, random_state=random_state), False),
+        (
+            "RandomForest",
+            RandomForestClassifier(
+                max_depth=5, n_estimators=10, max_features=1, random_state=random_state
+            ),
+            False,
+        ),
         ("AdaBoost", AdaBoostClassifier(random_state=random_state), False),
         ("KNN", KNeighborsClassifier(n_neighbors=5), False),
         ("LogisticRegression", LogisticRegression(max_iter=1000, random_state=random_state), False),
@@ -226,7 +241,9 @@ def run_embedding_benchmark(
         short_model = model_name.split("/")[-1]
         for pooling in poolings:
             if embedder_factory is not None:
-                embedder = embedder_factory(model_name=model_name, max_length=max_length, pooling=pooling)
+                embedder = embedder_factory(
+                    model_name=model_name, max_length=max_length, pooling=pooling
+                )
             else:
                 embedder = BertEmbedder(
                     model_name=model_name,

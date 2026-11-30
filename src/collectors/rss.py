@@ -1,12 +1,12 @@
 """Coletor genérico de feeds RSS 2.0 e Atom para portais ambientais."""
 
 import re
+import xml.etree.ElementTree as ET
 from typing import List, Optional
 from urllib.parse import urlparse
-import xml.etree.ElementTree as ET
 
-from bs4 import BeautifulSoup
 import requests
+from bs4 import BeautifulSoup
 
 from src.collectors.base import BaseCollector
 from src.collectors.date_parser import normalize_datetime_str, parse_url_date

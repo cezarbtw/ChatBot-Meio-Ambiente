@@ -52,6 +52,7 @@ ChatBot-Meio-Ambiente/
 │       ├── classifier.py       # Treino estratificado, CV, calibração e inferência
 │       └── benchmark.py        # Comparativo entre modelos e exportação JSON
 ├── tests/                      # Suíte de testes unitários e de API (pytest)
+├── .github/workflows/ci.yml    # Pipeline CI no GitHub Actions (backend + frontend)
 ├── noticias_classificadas.csv  # Base rotulada (Boa, Ruim, Irrelevante)
 ├── TreinarMLP.py               # Entrypoint de treinamento e relatório de métricas
 ├── ClassificarMLP.py           # Entrypoint de coleta, telemetria de rede e classificação
@@ -120,8 +121,20 @@ python ClassificarMLP.py --source all --limit 5 --save-db --no-plot
 python scripts/monitor_pipeline.py --once --source all --limit 10 --stats
 ```
 
-## Testes
+## Testes, Qualidade e CI
 
 ```bash
+# Backend: lint, integridade do CSV e testes offline (sem rede nem download de modelos)
+python -m ruff check .
+python scripts/validate_dataset.py
 python -m pytest
+
+# Frontend: checagem de tipos, ESLint, testes unitários (Vitest) e build
+cd frontend
+npm run typecheck
+npm run lint
+npm test
+npm run build
 ```
+
+O workflow [ci.yml](.github/workflows/ci.yml) executa automaticamente todas essas etapas no GitHub Actions em pushes e Pull Requests.

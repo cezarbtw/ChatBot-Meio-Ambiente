@@ -1,8 +1,8 @@
 """Testes offline para inspeção de protocolos de rede, telemetria e captura."""
 
-from datetime import timedelta
 import socket
 import ssl
+from datetime import timedelta
 from types import SimpleNamespace
 
 import requests
@@ -18,7 +18,12 @@ from src.network.packet_capture import (
 
 
 class _DummyTlsSocket:
-    def __init__(self, alpn="h2", tls_ver="TLSv1.3", cipher=("TLS_AES_256_GCM_SHA384", "TLSv1.3", 256)):
+    def __init__(
+        self,
+        alpn="h2",
+        tls_ver="TLSv1.3",
+        cipher=("TLS_AES_256_GCM_SHA384", "TLSv1.3", 256),
+    ):
         self._alpn = alpn
         self._tls_ver = tls_ver
         self._cipher = cipher
@@ -210,7 +215,10 @@ def test_aggregate_protocol_telemetry_and_collector_integration(monkeypatch):
     html = """
     <html><body>
       <div class="feed-post">
-        <a class="feed-post-body-title" href="https://g1.globo.com/meio-ambiente/noticia/2026/11/25/mata.ghtml">Mata recuperada</a>
+        <a class="feed-post-body-title"
+           href="https://g1.globo.com/meio-ambiente/noticia/2026/11/25/mata.ghtml">
+           Mata recuperada
+        </a>
         <div class="feed-post-body-resumo">Área verde ampliada.</div>
       </div>
     </body></html>
@@ -249,8 +257,28 @@ def test_aggregate_protocol_telemetry_and_collector_integration(monkeypatch):
 
     agg = aggregate_protocol_telemetry(
         [
-            NetworkTelemetry(url="https://a", final_url="https://a", scheme="https", host="a", port=443, http_version="HTTP/1.1", tls_version="TLSv1.3", dns_ms=10.0, ttfb_ms=100.0),
-            NetworkTelemetry(url="http://b", final_url="http://b", scheme="http", host="b", port=80, http_version="HTTP/1.1", dns_ms=20.0, ttfb_ms=200.0, error="timeout"),
+            NetworkTelemetry(
+                url="https://a",
+                final_url="https://a",
+                scheme="https",
+                host="a",
+                port=443,
+                http_version="HTTP/1.1",
+                tls_version="TLSv1.3",
+                dns_ms=10.0,
+                ttfb_ms=100.0,
+            ),
+            NetworkTelemetry(
+                url="http://b",
+                final_url="http://b",
+                scheme="http",
+                host="b",
+                port=80,
+                http_version="HTTP/1.1",
+                dns_ms=20.0,
+                ttfb_ms=200.0,
+                error="timeout",
+            ),
         ]
     )
     assert agg["schemes"] == {"https": 1, "http": 1}

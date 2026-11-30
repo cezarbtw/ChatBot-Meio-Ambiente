@@ -1,9 +1,9 @@
 """Extração de datas multi-estratégia (JSON-LD, meta tags, RSS, URL e texto PT-BR)."""
 
-from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
 import json
 import re
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any, Iterable, Optional
 
 from bs4 import BeautifulSoup

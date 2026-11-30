@@ -36,7 +36,8 @@ def test_extract_date_from_meta_tag_when_url_has_no_date():
 
 
 def test_extract_date_falls_back_to_url_and_relative_pt():
-    assert parse_url_date("https://g1.globo.com/meio-ambiente/noticia/2026/11/25/a.ghtml") == "2026-11-25"
+    g1_url = "https://g1.globo.com/meio-ambiente/noticia/2026/11/25/a.ghtml"
+    assert parse_url_date(g1_url) == "2026-11-25"
 
     ref = datetime(2026, 11, 25, 16, 0, tzinfo=timezone.utc)
     assert parse_relative_pt_date("Hoje", reference_dt=ref) == "2026-11-25"

@@ -1,10 +1,10 @@
 """NLU determinístico local em português para roteamento de intenções e filtros."""
 
+import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-import re
 from typing import Optional
-import unicodedata
 
 from src.collectors import COLLECTOR_FACTORIES
 from src.config import DEFAULT_KEYWORDS

@@ -61,7 +61,10 @@ def plot_keyword_distribution(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Treina classificador com embeddings Transformer, CV estratificada e calibração."
+        description=(
+            "Treina classificador com embeddings Transformer, "
+            "CV estratificada e calibração."
+        )
     )
     parser.add_argument("--data", type=Path, default=DATA_PATH)
     parser.add_argument("--artifacts-dir", type=Path, default=ARTIFACTS_DIR)
@@ -109,10 +112,14 @@ def main() -> None:
 
     print(f"Modelo: {args.model_name} | Pooling: {args.pooling} | MaxLen: {args.max_length}")
     print(f"Classificador: {args.classifier} | StandardScaler: {not args.no_scaler}")
-    print(f"Acurácia (Holdout): {holdout['accuracy']:.4f} | F1-Macro: {holdout['f1_macro']:.4f} | LogLoss: {holdout['log_loss']:.4f}")
+    print(
+        f"Acurácia (Holdout): {holdout['accuracy']:.4f} | "
+        f"F1-Macro: {holdout['f1_macro']:.4f} | LogLoss: {holdout['log_loss']:.4f}"
+    )
     if not cv.get("skipped"):
         print(
-            f"CV ({cv['n_splits']}-fold) Acurácia: {cv['accuracy_mean']:.4f} ± {cv['accuracy_std']:.4f} | "
+            f"CV ({cv['n_splits']}-fold) Acurácia: "
+            f"{cv['accuracy_mean']:.4f} ± {cv['accuracy_std']:.4f} | "
             f"F1-Macro: {cv['f1_macro_mean']:.4f} ± {cv['f1_macro_std']:.4f}"
         )
     print(

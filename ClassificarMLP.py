@@ -23,11 +23,21 @@ from src.storage import NewsRepository, create_db_engine, init_db
 NOTICIAS_MANUAIS: List[Tuple[str, str]] = [
     (
         "NO satélite que vai descobrir quanto a Amazônia 'pesa'",
-        "Sistema de observação conta com um radar especial que vai medir a quantidade de gás armazenado pelas árvores nas florestas tropicais.",
+        (
+            "Sistema de observação conta com um radar especial que vai medir "
+            "a quantidade de gás armazenado pelas árvores nas florestas tropicais."
+        ),
     ),
     (
-        "Financiamento, metas e combustíveis: veja três desafios que o governo Lula prevê nas negociações da COP30",
-        "País sediará conferência do clima em novembro deste ano, em Belém (PA). Lula tem dito que planeta está 'farto' de promessas não cumpridas e que é o momento de agir.",
+        (
+            "Financiamento, metas e combustíveis: veja três desafios que o governo Lula "
+            "prevê nas negociações da COP30"
+        ),
+        (
+            "País sediará conferência do clima em novembro deste ano, em Belém (PA). "
+            "Lula tem dito que planeta está 'farto' de promessas não cumpridas "
+            "e que é o momento de agir."
+        ),
     ),
 ]
 
@@ -71,7 +81,10 @@ def plot_daily_counts(df_resultados: pd.DataFrame) -> None:
 def main() -> None:
     source_choices = ("all", "manual") + tuple(sorted(COLLECTOR_FACTORIES))
     parser = argparse.ArgumentParser(
-        description="Coleta notícias/posts ambientais, inspeciona protocolos e classifica com confiança."
+        description=(
+            "Coleta notícias/posts ambientais, inspeciona protocolos "
+            "e classifica com confiança."
+        )
     )
     parser.add_argument(
         "--source",
@@ -183,7 +196,8 @@ def main() -> None:
         print("=== Captura de Pacotes (Modo Opcional) ===")
         if capture_summary.available and not capture_summary.error:
             print(
-                f"  Backend: {capture_summary.backend} | Pacotes: {capture_summary.total_packets} | "
+                f"  Backend: {capture_summary.backend} | "
+                f"Pacotes: {capture_summary.total_packets} | "
                 f"Protocolos: {capture_summary.protocol_counts}\n"
             )
         else:

@@ -1,8 +1,8 @@
 """Treinamento estratificado, validação cruzada, calibração de confiança e inferência."""
 
+import json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
