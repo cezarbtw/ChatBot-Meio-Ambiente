@@ -1,12 +1,46 @@
 """Schemas Pydantic para validação de entrada/saída da API FastAPI."""
 
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
-from pydantic import BaseModel, Field, root_validator, validator
+import pydantic
+from pydantic import BaseModel, Field
 
 from src.config import VALID_LABELS
 
+_PYDANTIC_V2 = int(getattr(pydantic, "__version__", "1").split(".", 1)[0]) >= 2
+if _PYDANTIC_V2:
+    from pydantic import field_validator, model_validator
+else:
+    from pydantic import root_validator, validator
+
 ValidLabel = Literal["Boa", "Irrelevante", "Ruim"]
+
+
+def _clean_classify_fields(
+    title: Optional[str],
+    text: Optional[str],
+    url: Optional[str],
+) -> Tuple[Optional[str], Optional[str], Optional[str]]:
+    clean_title = (title or "").strip()
+    clean_text = (text or "").strip()
+    clean_url = (url or "").strip()
+    if not clean_url and not (clean_title or clean_text):
+        raise ValueError("Informe ao menos 'title'/'text' ou uma 'url' válida.")
+    return clean_title or None, clean_text or None, clean_url or None
+
+
+def _normalize_valid_label(value: str) -> str:
+    clean = value.strip()
+    if clean not in VALID_LABELS:
+        raise ValueError(f"Rótulo inválido '{value}'. Use: {VALID_LABELS}")
+    return clean
+
+
+def _strip_non_blank(value: str) -> str:
+    clean = value.strip()
+    if not clean:
+        raise ValueError("A mensagem não pode ser vazia.")
+    return clean
 
 
 class KeywordMatchOut(BaseModel):
@@ -17,23 +51,34 @@ class KeywordMatchOut(BaseModel):
 class ClassifyRequest(BaseModel):
     title: Optional[str] = Field(default=None, description="Título da notícia ou publicação.")
     text: Optional[str] = Field(default=None, description="Corpo ou resumo do texto.")
-    url: Optional[str] = Field(default=None, description="URL para extração automática de conteúdo.")
+    url: Optional[str] = Field(
+        default=None, description="URL para extração automática de conteúdo."
+    )
     save_to_db: bool = Field(
         default=False,
         description="Se verdadeiro, armazena o item classificado no banco SQLite.",
     )
 
-    @root_validator
-    def _validate_content_or_url(cls, values: Dict[str, Any]) -> Dict[str, Any]:
-        title = (values.get("title") or "").strip()
-        text = (values.get("text") or "").strip()
-        url = (values.get("url") or "").strip()
-        if not url and not (title or text):
-            raise ValueError("Informe ao menos 'title'/'text' ou uma 'url' válida.")
-        values["title"] = title or None
-        values["text"] = text or None
-        values["url"] = url or None
-        return values
+    if _PYDANTIC_V2:
+
+        @model_validator(mode="after")
+        def _validate_content_or_url(self) -> "ClassifyRequest":
+            self.title, self.text, self.url = _clean_classify_fields(
+                self.title, self.text, self.url
+            )
+            return self
+
+    else:
+
+        @root_validator
+        def _validate_content_or_url(cls, values: Dict[str, Any]) -> Dict[str, Any]:
+            title, text, url = _clean_classify_fields(
+                values.get("title"), values.get("text"), values.get("url")
+            )
+            values["title"] = title
+            values["text"] = text
+            values["url"] = url
+            return values
 
 
 class ClassifyResponse(BaseModel):
@@ -121,12 +166,18 @@ class LabelUpdateRequest(BaseModel):
     reviewer: str = Field(default="human", min_length=1, max_length=64)
     notes: Optional[str] = Field(default=None, max_length=500)
 
-    @validator("label")
-    def _validate_label(cls, value: str) -> str:
-        clean = value.strip()
-        if clean not in VALID_LABELS:
-            raise ValueError(f"Rótulo inválido '{value}'. Use: {VALID_LABELS}")
-        return clean
+    if _PYDANTIC_V2:
+
+        @field_validator("label")
+        @classmethod
+        def _validate_label(cls, value: str) -> str:
+            return _normalize_valid_label(value)
+
+    else:
+
+        @validator("label")
+        def _validate_label(cls, value: str) -> str:
+            return _normalize_valid_label(value)
 
 
 class HealthResponse(BaseModel):
@@ -156,15 +207,24 @@ class ChatRequest(BaseModel):
     history: List[ChatMessageIn] = Field(default_factory=list)
     use_llm: Optional[bool] = Field(
         default=None,
-        description="Quando None, usa LLM/RAG automaticamente se CHATBOT_LLM_API_KEY estiver configurada.",
+        description=(
+            "Quando None, usa LLM/RAG automaticamente "
+            "se CHATBOT_LLM_API_KEY estiver configurada."
+        ),
     )
 
-    @validator("message")
-    def _non_blank_message(cls, value: str) -> str:
-        clean = value.strip()
-        if not clean:
-            raise ValueError("A mensagem não pode ser vazia.")
-        return clean
+    if _PYDANTIC_V2:
+
+        @field_validator("message")
+        @classmethod
+        def _non_blank_message(cls, value: str) -> str:
+            return _strip_non_blank(value)
+
+    else:
+
+        @validator("message")
+        def _non_blank_message(cls, value: str) -> str:
+            return _strip_non_blank(value)
 
 
 class ChatCitationOut(BaseModel):

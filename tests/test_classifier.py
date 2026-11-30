@@ -48,7 +48,9 @@ def _sample_dataframe() -> pd.DataFrame:
     for i in range(8):
         rows.append({"titulo": f"Usina solar {i}", "texto": "energia boa limpa", "rotulo": "Boa"})
         rows.append({"titulo": f"Crise poluição {i}", "texto": "notícia ruim ar", "rotulo": "Ruim"})
-        rows.append({"titulo": f"Festival {i}", "texto": "evento irrelevante", "rotulo": "Irrelevante"})
+        rows.append(
+            {"titulo": f"Festival {i}", "texto": "evento irrelevante", "rotulo": "Irrelevante"}
+        )
     return pd.DataFrame(rows)
 
 

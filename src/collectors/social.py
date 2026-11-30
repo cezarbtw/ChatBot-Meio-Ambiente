@@ -1,12 +1,12 @@
 """Coletores de redes sociais e comunidades públicas (Mastodon e Reddit)."""
 
-from datetime import datetime, timezone
 import re
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Sequence
 from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
 import requests
+from bs4 import BeautifulSoup
 
 from src.collectors.base import BaseCollector
 from src.collectors.date_parser import normalize_datetime_str
@@ -93,7 +93,12 @@ class MastodonCollector(BaseCollector):
         account = status.get("account") or {}
         acct = (account.get("acct") or "").strip()
         display_name = (account.get("display_name") or "").strip()
-        author = f"{display_name} (@{acct})" if display_name and acct else (f"@{acct}" if acct else None)
+        if display_name and acct:
+            author = f"{display_name} (@{acct})"
+        elif acct:
+            author = f"@{acct}"
+        else:
+            author = None
 
         published_at = normalize_datetime_str(status.get("created_at"))
         protocol = urlparse(url).scheme or "desconhecido"
@@ -189,7 +194,11 @@ class RedditCollector(BaseCollector):
             post = child.get("data") or {}
             title = (post.get("title") or "").strip()
             permalink = (post.get("permalink") or "").strip()
-            url = f"https://www.reddit.com{permalink}" if permalink else (post.get("url") or "").strip()
+            url = (
+                f"https://www.reddit.com{permalink}"
+                if permalink
+                else (post.get("url") or "").strip()
+            )
             if not title or not url:
                 continue
 

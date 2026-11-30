@@ -1,8 +1,8 @@
 """Inspetor real de DNS, TCP, TLS/certificado, ALPN e HTTP."""
 
-from datetime import datetime, timezone
 import socket
 import ssl
+from datetime import datetime, timezone
 from time import perf_counter
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse

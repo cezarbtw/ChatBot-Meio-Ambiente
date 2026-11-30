@@ -39,11 +39,16 @@ class _StubClassifier:
         out = []
         for title, _text in items:
             lbl = "Boa" if "protege" in title.lower() else "Ruim"
+            probs = {
+                "Boa": 0.9 if lbl == "Boa" else 0.05,
+                "Irrelevante": 0.05,
+                "Ruim": 0.9 if lbl == "Ruim" else 0.05,
+            }
             out.append(
                 PredictionResult(
                     label=lbl,
                     confidence=0.9,
-                    probabilities={"Boa": 0.9 if lbl == "Boa" else 0.05, "Irrelevante": 0.05, "Ruim": 0.9 if lbl == "Ruim" else 0.05},
+                    probabilities=probs,
                     is_ambiguous=False,
                 )
             )

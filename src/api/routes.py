@@ -4,7 +4,7 @@ import csv
 import io
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
@@ -153,7 +153,10 @@ def trigger_collection(
         if unknown:
             raise HTTPException(
                 status_code=422,
-                detail=f"Fontes desconhecidas: {unknown}. Disponíveis: {sorted(COLLECTOR_FACTORIES)}",
+                detail=(
+                    f"Fontes desconhecidas: {unknown}. "
+                    f"Disponíveis: {sorted(COLLECTOR_FACTORIES)}"
+                ),
             )
 
     custom_collectors = (

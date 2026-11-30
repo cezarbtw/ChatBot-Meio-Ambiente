@@ -4,7 +4,10 @@ from src.nlp.preprocessing import clean_text, combine_title_and_text
 
 
 def test_clean_text_removes_urls_html_and_normalizes_whitespace():
-    raw = "  <p>Alerta em SP:</p> veja mais em https://g1.globo.com/meio-ambiente/ e www.exemplo.org\n\tagora!  "
+    raw = (
+        "  <p>Alerta em SP:</p> veja mais em https://g1.globo.com/meio-ambiente/ "
+        "e www.exemplo.org\n\tagora!  "
+    )
     assert clean_text(raw) == "alerta em sp: veja mais em e agora!"
 
 

@@ -181,7 +181,8 @@ class ChatBotService:
         answer = (
             f"O classificador ativo usa `{cfg.get('bert_model_name')}` "
             f"(pooling `{cfg.get('pooling')}`, `StandardScaler={cfg.get('use_scaler')}`). "
-            f"No conjunto de teste estratificado, atingiu **{acc:.1%}** de acurácia e **{f1:.1%}** de F1-Macro."
+            f"No conjunto de teste estratificado, atingiu **{acc:.1%}** de acurácia "
+            f"e **{f1:.1%}** de F1-Macro."
             f"{cv_part}{pol_part}"
         )
         return ChatReply(
@@ -244,7 +245,8 @@ class ChatBotService:
         if parsed.intent == "trend_summary":
             recent_days_str = (
                 "; ".join(
-                    f"{d['date']}: {d['total']} (Boa {d['Boa']}, Ruim {d['Ruim']}, Irrel. {d['Irrelevante']})"
+                    f"{d['date']}: {d['total']} "
+                    f"(Boa {d['Boa']}, Ruim {d['Ruim']}, Irrel. {d['Irrelevante']})"
                     for d in daily[-4:]
                 )
                 or "sem datas registradas"
@@ -252,7 +254,8 @@ class ChatBotService:
             local_answer = (
                 f"Há **{overview['total_items']}** itens monitorados no acervo "
                 f"(Boa: **{by_lbl.get('Boa', 0)}**, Ruim: **{by_lbl.get('Ruim', 0)}**, "
-                f"Irrelevante: **{by_lbl.get('Irrelevante', 0)}**; ambíguos: {overview['ambiguous_items']}). "
+                f"Irrelevante: **{by_lbl.get('Irrelevante', 0)}**; "
+                f"ambíguos: {overview['ambiguous_items']}). "
                 f"Principais termos: {top_kw_str}. "
                 f"Últimos dias: {recent_days_str}."
             )
@@ -260,7 +263,8 @@ class ChatBotService:
             local_answer = (
                 "Não encontrei notícias/publicações no banco correspondentes a esses filtros. "
                 f"No momento o acervo total possui {overview['total_items']} itens "
-                f"(Boa: {by_lbl.get('Boa', 0)}, Ruim: {by_lbl.get('Ruim', 0)}, Irrelevante: {by_lbl.get('Irrelevante', 0)})."
+                f"(Boa: {by_lbl.get('Boa', 0)}, Ruim: {by_lbl.get('Ruim', 0)}, "
+                f"Irrelevante: {by_lbl.get('Irrelevante', 0)})."
             )
         else:
             filt_desc: List[str] = []
@@ -282,7 +286,9 @@ class ChatBotService:
         mode = "local"
         final_answer = local_answer
         should_use_llm = (
-            self.llm_client.is_configured if use_llm is None else (use_llm and self.llm_client.is_configured)
+            self.llm_client.is_configured
+            if use_llm is None
+            else (use_llm and self.llm_client.is_configured)
         )
         if should_use_llm:
             rag_answer = self.llm_client.synthesize_rag_answer(

@@ -64,7 +64,8 @@ def main() -> None:
     report = export_benchmark_report(entries, output_path=args.output_json)
     print(f"\nBenchmark salvo em: {args.output_json}")
     print(
-        f"{'Configuração':<46} {'CV F1':>8} {'Holdout Acc':>12} {'Holdout F1':>11} {'Boa->Ruim':>10}"
+        f"{'Configuração':<46} {'CV F1':>8} {'Holdout Acc':>12} "
+        f"{'Holdout F1':>11} {'Boa->Ruim':>10}"
     )
     print("-" * 92)
     for row in report["results"]:
