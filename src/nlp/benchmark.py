@@ -1,5 +1,6 @@
 """Benchmark unificado de modelos (TF-IDF clássicos, embeddings Transformer e fine-tuning)."""
 
+import inspect
 import json
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -87,6 +88,13 @@ def _prepare_corpus(df: pd.DataFrame) -> Tuple[List[str], LabelEncoder, np.ndarr
     return contents, encoder, y_encoded
 
 
+def _build_qda() -> QuadraticDiscriminantAnalysis:
+    params = inspect.signature(QuadraticDiscriminantAnalysis.__init__).parameters
+    if "solver" in params and "shrinkage" in params:
+        return QuadraticDiscriminantAnalysis(solver="eigen", shrinkage="auto")
+    return QuadraticDiscriminantAnalysis(reg_param=0.1)
+
+
 def _build_tfidf_candidates(random_state: int) -> List[Tuple[str, Any, bool]]:
     return [
         (
@@ -113,7 +121,7 @@ def _build_tfidf_candidates(random_state: int) -> List[Tuple[str, Any, bool]]:
         ("SVM", SVC(probability=True, random_state=random_state), False),
         ("GaussianNB", GaussianNB(), True),
         ("LDA", LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto"), True),
-        ("QDA", QuadraticDiscriminantAnalysis(reg_param=0.1), True),
+        ("QDA", _build_qda(), True),
     ]
 
 
