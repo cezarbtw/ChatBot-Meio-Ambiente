@@ -1,7 +1,7 @@
 """Registro de coletores, orquestração e consolidação de telemetria de rede."""
 
-from datetime import datetime, timezone
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 

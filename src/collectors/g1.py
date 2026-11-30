@@ -3,8 +3,8 @@
 from typing import List, Optional
 from urllib.parse import urljoin, urlparse
 
-from bs4 import BeautifulSoup
 import requests
+from bs4 import BeautifulSoup
 
 from src.collectors.base import BaseCollector
 from src.collectors.date_parser import extract_published_date, parse_url_date

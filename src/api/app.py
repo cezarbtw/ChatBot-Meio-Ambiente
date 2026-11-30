@@ -1,7 +1,7 @@
 """Fábrica da aplicação FastAPI com lifespan e CORS configurável."""
 
-from contextlib import asynccontextmanager
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Callable, Optional, Sequence
 

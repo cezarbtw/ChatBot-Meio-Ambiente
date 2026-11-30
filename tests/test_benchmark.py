@@ -34,14 +34,41 @@ class _DummyEmbedder:
 
 
 def _sample_df() -> pd.DataFrame:
-    boa_topics = ["solar", "eólica", "reflorestamento", "reciclagem", "oceano", "fauna", "floresta", "energia"]
-    ruim_topics = ["poluição", "incêndio", "desmatamento", "vazamento", "seca", "esgoto", "enchente", "fumaça"]
-    irr_topics = ["festival", "cinema", "gastronomia", "turismo", "exposição", "museu", "livro", "teatro"]
+    boa_topics = [
+        "solar", "eólica", "reflorestamento", "reciclagem",
+        "oceano", "fauna", "floresta", "energia",
+    ]
+    ruim_topics = [
+        "poluição", "incêndio", "desmatamento", "vazamento",
+        "seca", "esgoto", "enchente", "fumaça",
+    ]
+    irr_topics = [
+        "festival", "cinema", "gastronomia", "turismo",
+        "exposição", "museu", "livro", "teatro",
+    ]
     rows = []
     for boa_w, ruim_w, irr_w in zip(boa_topics, ruim_topics, irr_topics):
-        rows.append({"titulo": f"Avanço em {boa_w}", "texto": f"boa recuperação ambiental com {boa_w}", "rotulo": "Boa"})
-        rows.append({"titulo": f"Crise de {ruim_w}", "texto": f"ruim impacto severo por {ruim_w}", "rotulo": "Ruim"})
-        rows.append({"titulo": f"Mostra de {irr_w}", "texto": f"irrelevante evento cultural de {irr_w}", "rotulo": "Irrelevante"})
+        rows.append(
+            {
+                "titulo": f"Avanço em {boa_w}",
+                "texto": f"boa recuperação ambiental com {boa_w}",
+                "rotulo": "Boa",
+            }
+        )
+        rows.append(
+            {
+                "titulo": f"Crise de {ruim_w}",
+                "texto": f"ruim impacto severo por {ruim_w}",
+                "rotulo": "Ruim",
+            }
+        )
+        rows.append(
+            {
+                "titulo": f"Mostra de {irr_w}",
+                "texto": f"irrelevante evento cultural de {irr_w}",
+                "rotulo": "Irrelevante",
+            }
+        )
     return pd.DataFrame(rows)
 
 

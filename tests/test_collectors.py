@@ -4,7 +4,7 @@ import json
 
 import requests
 
-from src.collectors.base import BaseCollector, DEFAULT_USER_AGENT, build_http_session
+from src.collectors.base import DEFAULT_USER_AGENT, BaseCollector, build_http_session
 from src.collectors.g1 import G1Collector
 from src.collectors.manager import collect_from_sources
 from src.collectors.models import CollectedItem
@@ -62,12 +62,18 @@ def test_g1_collector_recovers_dates_for_non_date_urls():
     listing_html = """
     <html><body>
       <div class="feed-post">
-        <a class="feed-post-body-title" href="https://g1.globo.com/meio-ambiente/noticia/2026/11/25/floresta.ghtml">Recuperação da floresta</a>
+        <a class="feed-post-body-title"
+           href="https://g1.globo.com/meio-ambiente/noticia/2026/11/25/floresta.ghtml">
+           Recuperação da floresta
+        </a>
         <div class="feed-post-body-resumo">Área nativa cresce 20%.</div>
         <span class="feed-post-datetime">Hoje</span>
       </div>
       <div class="feed-post">
-        <a class="feed-post-body-title" href="https://g1.globo.com/meio-ambiente/video/cop31-sem-acordo-123.ghtml">COP31 vídeo</a>
+        <a class="feed-post-body-title"
+           href="https://g1.globo.com/meio-ambiente/video/cop31-sem-acordo-123.ghtml">
+           COP31 vídeo
+        </a>
         <div class="feed-post-body-resumo">Resumo do evento.</div>
         <span class="feed-post-datetime">Há 2 dias</span>
       </div>
@@ -80,10 +86,11 @@ def test_g1_collector_recovers_dates_for_non_date_urls():
       </script>
     </head></html>
     """
+    video_url = "https://g1.globo.com/meio-ambiente/video/cop31-sem-acordo-123.ghtml"
     session = _StubSession(
         {
             G1Collector.DEFAULT_URL: _FakeResponse(listing_html),
-            "https://g1.globo.com/meio-ambiente/video/cop31-sem-acordo-123.ghtml": _FakeResponse(video_html),
+            video_url: _FakeResponse(video_html),
         }
     )
 
@@ -101,7 +108,9 @@ def test_rss_collector_parses_rss2_and_atom():
         <item>
           <title>Energia solar cresce no Nordeste</title>
           <link>https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-11/energia</link>
-          <description>&lt;p&gt;Novo &lt;b&gt;parque&lt;/b&gt; entra em operação.&lt;/p&gt;</description>
+          <description>
+            &lt;p&gt;Novo &lt;b&gt;parque&lt;/b&gt; entra em operação.&lt;/p&gt;
+          </description>
           <pubDate>Wed, 25 Nov 2026 15:41:00 -0300</pubDate>
           <dc:creator>Repórter Ambiental</dc:creator>
         </item>
@@ -120,14 +129,18 @@ def test_rss_collector_parses_rss2_and_atom():
     </feed>
     """
     rss_session = _StubSession({"https://rss.test/feed.xml": _FakeResponse(rss_xml)})
-    rss_items = RssNewsCollector("agencia_brasil", "https://rss.test/feed.xml", session=rss_session).collect()
+    rss_items = RssNewsCollector(
+        "agencia_brasil", "https://rss.test/feed.xml", session=rss_session
+    ).collect()
     assert len(rss_items) == 1
     assert rss_items[0].text == "Novo parque entra em operação."
     assert rss_items[0].author == "Repórter Ambiental"
     assert rss_items[0].published_date == "2026-11-25"
 
     atom_session = _StubSession({"https://atom.test/feed": _FakeResponse(atom_xml)})
-    atom_items = RssNewsCollector("atom_portal", "https://atom.test/feed", session=atom_session).collect()
+    atom_items = RssNewsCollector(
+        "atom_portal", "https://atom.test/feed", session=atom_session
+    ).collect()
     assert len(atom_items) == 1
     assert atom_items[0].url == "https://portal.org/cerrado"
     assert atom_items[0].author == "Equipe Editorial"
@@ -169,7 +182,11 @@ def test_mastodon_and_reddit_collectors():
     }
 
     m_session = _StubSession(
-        {"https://mastodon.social/api/v1/timelines/tag/meioambiente": _FakeResponse(mastodon_payload)}
+        {
+            "https://mastodon.social/api/v1/timelines/tag/meioambiente": _FakeResponse(
+                mastodon_payload
+            )
+        }
     )
     m_items = MastodonCollector(hashtags=("meioambiente",), session=m_session).collect(limit=5)
     assert len(m_items) == 2

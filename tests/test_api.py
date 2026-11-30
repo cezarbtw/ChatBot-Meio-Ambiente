@@ -256,7 +256,10 @@ def test_collect_news_list_label_review_export_and_analytics(tmp_path):
 
         # 404 para ID inexistente e 422 para rótulo inválido
         assert client.patch("/api/news/99999/label", json={"label": "Boa"}).status_code == 404
-        assert client.patch(f"/api/news/{target_id}/label", json={"label": "Outro"}).status_code == 422
+        invalid_res = client.patch(
+            f"/api/news/{target_id}/label", json={"label": "Outro"}
+        )
+        assert invalid_res.status_code == 422
 
         # 4. Exportação CSV
         csv_res = client.get("/api/news/export")

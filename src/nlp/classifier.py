@@ -1,8 +1,8 @@
 """Treinamento estratificado, validação cruzada, calibração de confiança e inferência."""
 
+import json
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -62,6 +62,7 @@ def build_classifier_pipeline(
     classifier_type: str = DEFAULT_CLASSIFIER_TYPE,
     use_scaler: bool = True,
     random_state: int = 42,
+    early_stopping: bool = True,
 ) -> Pipeline:
     """Constrói pipeline sklearn com normalização opcional e estimador probabilístico."""
     if classifier_type not in VALID_CLASSIFIER_TYPES:
@@ -78,7 +79,7 @@ def build_classifier_pipeline(
             alpha=1e-3,
             max_iter=500,
             random_state=random_state,
-            early_stopping=True,
+            early_stopping=early_stopping,
         )
     elif classifier_type == "mlp_calibrated":
         base_mlp = MLPClassifier(
@@ -88,7 +89,7 @@ def build_classifier_pipeline(
             alpha=1e-3,
             max_iter=500,
             random_state=random_state,
-            early_stopping=True,
+            early_stopping=early_stopping,
         )
         estimator = CalibratedClassifierCV(base_mlp, method="sigmoid", cv=3)
     elif classifier_type == "logreg":
@@ -382,11 +383,13 @@ def train_classifier(
     class_names = [str(c) for c in encoder.classes_]
 
     all_embeddings = active_embedder.embed_batch(contents)
+    use_early_stopping = len(df) >= max(75, len(class_names) * 25)
 
     cv_pipeline = build_classifier_pipeline(
         classifier_type=classifier_type,
         use_scaler=use_scaler,
         random_state=random_state,
+        early_stopping=use_early_stopping,
     )
     cv_summary = _evaluate_cv(
         cv_pipeline, all_embeddings, y_encoded, n_splits=cv_splits, random_state=random_state
@@ -409,6 +412,7 @@ def train_classifier(
         classifier_type=classifier_type,
         use_scaler=use_scaler,
         random_state=random_state,
+        early_stopping=use_early_stopping,
     )
     pipeline.fit(x_train_emb, y_train)
 
