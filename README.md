@@ -26,7 +26,7 @@ Este repositório evolui o trabalho acadêmico:
 
 > **"Desenvolvimento de uma ferramenta usando Inteligência Artificial para verificar assuntos ambientais nas redes sociais identificando protocolos de rede no tráfego"**
 > Universidade Paulista (UNIP) — Campus Goiânia-Flamboyant · Ciência da Computação · 2025
-> Autores: **Abraão Cezar Inácio Leopoldino**, **Gabriel Oliveira do Nascimento** e **Maria Luiza Marinho Melo**
+> Autor: **Abraão Cezar Inácio Leopoldino**
 
 Na versão acadêmica inicial, o sistema possuía scripts monolíticos (`TreinarMLP.py` e `ClassificarMLP.py`) e apresentava quatro limitações documentadas na Seção 4 do relatório original. Cada limitação foi resolvida diretamente nesta arquitetura modular:
 
